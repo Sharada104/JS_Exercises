@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Exercises</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 16px;
+    background: #f5f5f5;
+    color: #222;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 16px;
+  }
+
+  .card h3 {
+    margin: 0 0 12px 0;
+    font-size: 15px;
+    color: #333;
+  }
+
+  pre {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 13px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+
+  input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    width: 180px;
+  }
+
+  button {
+    padding: 6px 16px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+  button:hover { background: #555; }
+
+  .output {
+    display: none;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    margin-top: 6px;
+  }
+
+  .output.show { display: block; }
+  .output.ok   { color: green; }
+  .output.err  { color: red; }
+  .output.warn { color: #b07800; }
+</style>
+</head>
+<body>
+
+<h1>JavaScript Exercises</h1>
+<div id="app"></div>
+
+<script>
+const exercises = [
+  {
+    num: 1, title: "Student Login Check",
+    inputs: [
+      { id: "user", placeholder: "Username" },
+      { id: "pass", placeholder: "Password", type: "password" }
+    ],
+    code: `let username = prompt("Enter username");
+let password = prompt("Enter password");
+
+if (username === "admin" && password === "1234") {
+  console.log("Login Success");
+} else {
+  console.log("Invalid User");
+}`,
+    run(v) {
+      if (!v.user) return { msg: "Enter username and password", cls: "warn" };
+      return v.user === "admin" && v.pass === "1234"
+        ? { msg: "Login Success", cls: "ok" }
+        : { msg: "Invalid User", cls: "err" };
+    }
+  },
+  {
+    num: 2, title: "ATM Balance System",
+    inputs: [{ id: "amt", placeholder: "Withdraw amount", type: "number" }],
+    code: `let balance = 5000;
+let amount = prompt("Enter amount");
+
+if (amount < balance) {
+  console.log("Withdraw Success");
+} else {
+  console.log("Insufficient Balance");
+}`,
+    run(v) {
+      if (!v.amt) return { msg: "Balance = 5000. Enter amount.", cls: "warn" };
+      return Number(v.amt) < 5000
+        ? { msg: "Withdraw Success", cls: "ok" }
+        : { msg: "Insufficient Balance", cls: "err" };
+    }
+  },
+  {
+    num: 3, title: "Traffic Signal",
+    inputs: [{ id: "sig", placeholder: "red / yellow / green" }],
+    code: `let signal = prompt("Enter signal color");
+
+switch (signal) {
+  case "red":    console.log("Stop");  break;
+  case "yellow": console.log("Ready"); break;
+  case "green":  console.log("Go");    break;
+}`,
+    run(v) {
+      const map = { red: "Stop", yellow: "Ready", green: "Go" };
+      const r = map[v.sig?.toLowerCase()];
+      return r ? { msg: r, cls: "ok" } : { msg: "Enter: red, yellow or green", cls: "warn" };
+    }
+  },
+  {
+    num: 4, title: "Age Eligibility Checker",
+    inputs: [{ id: "age", placeholder: "Enter age", type: "number" }],
+    code: `let age = prompt("Enter age");
+
+if (age >= 18) {
+  console.log("Eligible for Vote");
+} else {
+  console.log("Not Eligible");
+}`,
+    run(v) {
+      if (!v.age) return { msg: "Enter age", cls: "warn" };
+      return Number(v.age) >= 18
+        ? { msg: "Eligible for Vote", cls: "ok" }
+        : { msg: "Not Eligible", cls: "err" };
+    }
+  },
+  {
+    num: 5, title: "Shopping Discount System",
+    inputs: [{ id: "price", placeholder: "Product price", type: "number" }],
+    code: `let price = prompt("Enter price");
+
+if (price > 5000) {
+  console.log("20% Discount");
+} else if (price > 3000) {
+  console.log("10% Discount");
+} else {
+  console.log("No Discount");
+}`,
+    run(v) {
+      const p = Number(v.price);
+      if (!v.price) return { msg: "Enter price", cls: "warn" };
+      if (p > 5000) return { msg: `20% Discount — You save ${(p * 0.2).toFixed(0)}`, cls: "ok" };
+      if (p > 3000) return { msg: `10% Discount — You save ${(p * 0.1).toFixed(0)}`, cls: "ok" };
+      return { msg: "No Discount", cls: "warn" };
+    }
+  },
+  {
+    num: 6, title: "Password Strength Checker",
+    inputs: [{ id: "pwd", placeholder: "Enter password", type: "password" }],
+    code: `let password = prompt("Enter password");
+
+if (password.length >= 8) {
+  console.log("Strong Password");
+} else {
+  console.log("Weak Password");
+}`,
+    run(v) {
+      if (!v.pwd) return { msg: "Enter a password", cls: "warn" };
+      return v.pwd.length >= 8
+        ? { msg: "Strong Password", cls: "ok" }
+        : { msg: "Weak Password", cls: "err" };
+    }
+  },
+  {
+    num: 7, title: "Mobile Battery Warning",
+    inputs: [{ id: "bat", placeholder: "Battery % (0-100)", type: "number" }],
+    code: `let battery = prompt("Battery %?");
+
+if (battery <= 10) {
+  console.log("Battery Low");
+} else if (battery <= 50) {
+  console.log("Battery Medium");
+} else {
+  console.log("Battery Full");
+}`,
+    run(v) {
+      const b = Number(v.bat);
+      if (!v.bat) return { msg: "Enter battery %", cls: "warn" };
+      if (b <= 10) return { msg: "Battery Low", cls: "err" };
+      if (b <= 50) return { msg: "Battery Medium", cls: "warn" };
+      return { msg: "Battery Full", cls: "ok" };
+    }
+  },
+  {
+    num: 8, title: "Employee Salary Bonus",
+    inputs: [{ id: "sal", placeholder: "Salary", type: "number" }],
+    code: `let salary = 45000;
+
+if (salary >= 50000) {
+  console.log("15% Bonus");
+} else if (salary >= 30000) {
+  console.log("10% Bonus");
+} else {
+  console.log("5% Bonus");
+}`,
+    run(v) {
+      const s = Number(v.sal);
+      if (!v.sal) return { msg: "Enter salary", cls: "warn" };
+      const pct = s >= 50000 ? 15 : s >= 30000 ? 10 : 5;
+      return { msg: `${pct}% Bonus = ${(s * pct / 100).toFixed(0)}`, cls: "ok" };
+    }
+  },
+  {
+    num: 9, title: "Online Food Order",
+    inputs: [{ id: "order", placeholder: "Order amount", type: "number" }],
+    code: `let amount = prompt("Order total?");
+
+if (amount > 499) {
+  console.log("Free Delivery");
+} else {
+  console.log("Delivery Charge Added");
+}`,
+    run(v) {
+      if (!v.order) return { msg: "Enter order amount", cls: "warn" };
+      return Number(v.order) > 499
+        ? { msg: "Free Delivery", cls: "ok" }
+        : { msg: "Delivery Charge Added", cls: "warn" };
+    }
+  },
+  {
+    num: 10, title: "Movie Ticket Booking",
+    inputs: [{ id: "tage", placeholder: "Enter age", type: "number" }],
+    code: `let age = prompt("Your age?");
+
+if (age < 5) {
+  console.log("Free Ticket");
+} else if (age < 18) {
+  console.log("Child Ticket");
+} else {
+  console.log("Adult Ticket");
+}`,
+    run(v) {
+      const a = Number(v.tage);
+      if (!v.tage) return { msg: "Enter age", cls: "warn" };
+      if (a < 5)  return { msg: "Free Ticket", cls: "ok" };
+      if (a < 18) return { msg: "Child Ticket", cls: "ok" };
+      return { msg: "Adult Ticket", cls: "ok" };
+    }
+  },
+  {
+    num: 11, title: "Instagram Likes Counter",
+    inputs: [],
+    code: `for (let i = 1; i <= 5; i++) {
+  console.log("Like " + i);
+}`,
+    run() {
+      let out = "";
+      for (let i = 1; i <= 5; i++) out += `Like ${i}\n`;
+      return { msg: out.trim(), cls: "ok" };
+    }
+  },
+  {
+    num: 12, title: "Countdown Timer",
+    inputs: [],
+    code: `let i = 5;
+while (i > 0) {
+  console.log(i);
+  i--;
+}
+console.log("Start");`,
+    run() {
+      let out = "";
+      let i = 5;
+      while (i > 0) { out += `${i}\n`; i--; }
+      out += "Start";
+      return { msg: out, cls: "ok" };
+    }
+  },
+  {
+    num: 13, title: "OTP Verification",
+    inputs: [{ id: "otp", placeholder: "Enter OTP", type: "number" }],
+    code: `let OTP = 1234;
+let input = prompt("Enter OTP");
+
+if (input == OTP) {
+  console.log("OTP Verified");
+} else {
+  console.log("Invalid OTP");
+}`,
+    run(v) {
+      if (!v.otp) return { msg: "Enter OTP (hint: 1234)", cls: "warn" };
+      return v.otp == 1234
+        ? { msg: "OTP Verified", cls: "ok" }
+        : { msg: "Invalid OTP", cls: "err" };
+    }
+  },
+  {
+    num: 14, title: "E-commerce Cart Total",
+    inputs: [],
+    code: `let cart = [200, 500, 1000, 300];
+let total = 0;
+
+for (let i = 0; i < cart.length; i++) {
+  total += cart[i];
+}
+console.log("Total: " + total);`,
+    run() {
+      const cart = [200, 500, 1000, 300];
+      let total = 0;
+      for (let i = 0; i < cart.length; i++) total += cart[i];
+      return { msg: `Total: ${total}`, cls: "ok" };
+    }
+  },
+  {
+    num: 15, title: "Student Mark Grade System",
+    inputs: [{ id: "mark", placeholder: "Enter marks (0-100)", type: "number" }],
+    code: `let mark = prompt("Enter mark");
+
+if (mark >= 90)      console.log("A Grade");
+else if (mark >= 70) console.log("B Grade");
+else if (mark >= 50) console.log("C Grade");
+else                 console.log("Fail");`,
+    run(v) {
+      const m = Number(v.mark);
+      if (!v.mark) return { msg: "Enter marks", cls: "warn" };
+      if (m >= 90) return { msg: "A Grade", cls: "ok" };
+      if (m >= 70) return { msg: "B Grade", cls: "ok" };
+      if (m >= 50) return { msg: "C Grade", cls: "warn" };
+      return { msg: "Fail", cls: "err" };
+    }
+  },
+  {
+    num: 16, title: "Netflix Subscription Checker",
+    inputs: [{ id: "sub", placeholder: "true or false" }],
+    code: `let subscription = true;
+
+if (subscription) {
+  console.log("Watch Movie");
+} else {
+  console.log("Buy Subscription");
+}`,
+    run(v) {
+      const s = v.sub?.toLowerCase();
+      if (!v.sub) return { msg: 'Type "true" or "false"', cls: "warn" };
+      if (s === "true")  return { msg: "Watch Movie", cls: "ok" };
+      if (s === "false") return { msg: "Buy Subscription", cls: "err" };
+      return { msg: 'Enter "true" or "false"', cls: "warn" };
+    }
+  },
+  {
+    num: 17, title: "Product Stock Checker",
+    inputs: [{ id: "stock", placeholder: "Stock quantity", type: "number" }],
+    code: `let stock = 0;
+
+if (stock > 0) {
+  console.log("Product Available");
+} else {
+  console.log("Out of Stock");
+}`,
+    run(v) {
+      if (v.stock === "") return { msg: "Enter stock number", cls: "warn" };
+      return Number(v.stock) > 0
+        ? { msg: "Product Available", cls: "ok" }
+        : { msg: "Out of Stock", cls: "err" };
+    }
+  },
+  {
+    num: 18, title: "Weather App Condition",
+    inputs: [{ id: "weather", placeholder: "sunny / rainy / cold" }],
+    code: `let weather = prompt("Weather?");
+
+switch (weather) {
+  case "sunny": console.log("Go Outside");    break;
+  case "rainy": console.log("Take Umbrella"); break;
+  case "cold":  console.log("Wear Jacket");   break;
+}`,
+    run(v) {
+      const map = { sunny: "Go Outside", rainy: "Take Umbrella", cold: "Wear Jacket" };
+      const r = map[v.weather?.toLowerCase()];
+      return r ? { msg: r, cls: "ok" } : { msg: "Enter: sunny, rainy or cold", cls: "warn" };
+    }
+  },
+  {
+    num: 19, title: "User Profile Object",
+    inputs: [],
+    code: `let user = {
+  name: "Navi",
+  age: 20,
+  city: "Bangalore"
+};
+
+for (let key in user) {
+  console.log(key + ": " + user[key]);
+}`,
+    run() {
+      const user = { name: "Navi", age: 20, city: "Bangalore" };
+      let out = "";
+      for (let key in user) out += `${key}: ${user[key]}\n`;
+      return { msg: out.trim(), cls: "ok" };
+    }
+  },
+  {
+    num: 20, title: "WhatsApp Chat Array",
+    inputs: [],
+    code: `let chats = ["hi", "hello", "where are you", "ok"];
+
+for (let msg of chats) {
+  console.log(msg);
+}`,
+    run() {
+      const chats = ["hi", "hello", "where are you", "ok"];
+      let out = "";
+      for (let msg of chats) out += `${msg}\n`;
+      return { msg: out.trim(), cls: "ok" };
+    }
+  }
+];
+
+const app = document.getElementById('app');
+
+exercises.forEach((ex, idx) => {
+  let inputsHTML = '';
+  ex.inputs.forEach(inp => {
+    inputsHTML += `<input id="inp-${idx}-${inp.id}" placeholder="${inp.placeholder}" type="${inp.type || 'text'}">`;
+  });
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <h3>${ex.num}. ${ex.title}</h3>
+    <pre>${ex.code}</pre>
+    ${inputsHTML}
+    <br>
+    <button onclick="runEx(${idx})">Run</button>
+    <div class="output" id="out-${idx}"></div>
+  `;
+  app.appendChild(card);
+});
+
+function runEx(idx) {
+  const ex = exercises[idx];
+  const outEl = document.getElementById(`out-${idx}`);
+  const vals = {};
+  ex.inputs.forEach(inp => {
+    const el = document.getElementById(`inp-${idx}-${inp.id}`);
+    vals[inp.id] = el ? el.value : '';
+  });
+  const result = ex.run(vals);
+  outEl.textContent = result.msg;
+  outEl.className = `output show ${result.cls}`;
+}
+</script>
+</body>
+</html>
